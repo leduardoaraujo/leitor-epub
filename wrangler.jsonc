@@ -1,0 +1,11 @@
+{
+  "name": "leitor-epub",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-04-10",
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "leitor-epub", "database_id": "local", "migrations_dir": "migrations" }
+  ],
+  "r2_buckets": [{ "binding": "ARQUIVOS", "bucket_name": "leitor-epub" }],
+  "observability": { "enabled": true }
+}

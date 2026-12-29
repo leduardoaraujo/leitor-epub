@@ -1,0 +1,16 @@
+{
+  "name": "leitor-epub",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=22.19.0" },
+  "type": "module",
+  "scripts": {
+    "preparar": "node scripts/preparar.mjs",
+    "banco:local": "wrangler d1 migrations apply leitor-epub --local",
+    "dev": "npm run preparar && npm run banco:local && wrangler dev --port 8787",
+    "publicar": "npm run preparar && wrangler deploy --config wrangler.production.jsonc",
+    "banco:publicar": "wrangler d1 migrations apply DB --remote --config wrangler.production.jsonc",
+    "test": "node --test testes/api.test.js"
+  },
+  "devDependencies": { "wrangler": "^4.85.0" }
+}
