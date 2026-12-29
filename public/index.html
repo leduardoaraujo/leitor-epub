@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marginália</title>
+<link rel="stylesheet" href="/estilo.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icone-192.png">
+<link rel="apple-touch-icon" href="/icone-192.png">
+<meta name="theme-color" content="#f3f2ef">
+<script type="module" src="/app.js"></script>
+</head>
+<body data-tela="">
+<main id="login" class="tela">
+  <form id="form-login">
+    <h1 class="marca">Marginália</h1>
+    <label for="senha">Senha</label>
+    <input id="senha" type="password" autocomplete="current-password" required>
+    <p id="erro-login" role="alert"></p>
+    <button class="principal">Entrar</button>
+  </form>
+</main>
+
+<main id="biblioteca" class="tela">
+  <ul id="livros"></ul>
+  <section id="vazio" class="bilhete" hidden>
+    <h2></h2><p></p>
+    <button id="adicionar-vazio" class="principal">Adicionar livro</button>
+  </section>
+  <nav id="barra-estante" aria-label="Estante">
+    <div class="atalhos">
+      <a id="continuar" href="#/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 4.7v13.6c3.5-.2 6.500 .3 8.500 1.800 2-1.500 5-2 8.500-1.800V4.700C17 4.500 14 5 12 6.500zm0 0v13.600"/></svg><span>Continuar</span></a>
+      <button id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zm4.700 11.200L20 20"/></svg><span>Buscar</span></button>
+      <button id="adicionar" class="principal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Adicionar</span></button>
+      <button id="abrir-ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.500h9m5 0h2M4 16.500h2m5 0h9M15.500 5a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5zm-7 9a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5z"/></svg><span>Ajustes</span></button>
+    </div>
+    <form id="busca-estante" role="search" hidden>
+      <input id="filtro" type="search" placeholder="Título ou autor" aria-label="Buscar por título ou autor" autocomplete="off" enterkeyhint="search">
+      <button type="button" id="fechar-busca" aria-label="Fechar busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </form>
+  </nav>
+  <input id="arquivo" type="file" accept=".epub,application/epub+zip" multiple hidden>
+  <dialog id="opcoes" class="opcoes"></dialog>
+  <dialog id="ajustes"><h2>Ajustes</h2>
+    <h3>Tema</h3><div class="grupo"><button data-pref="tema" value="claro">Claro</button><button data-pref="tema" value="sepia">Sépia</button><button data-pref="tema" value="escuro">Escuro</button></div>
+    <h3>Sincronização</h3><button id="situacao" title="Sincronizar agora" aria-live="polite"></button>
+    <div class="acoes"><button id="sair" class="perigo">Sair deste aparelho</button><button id="fechar-ajustes">Fechar</button></div>
+  </dialog>
+</main>
+
+<main id="leitor" class="tela">
+  <header class="topo">
+    <a href="#/" class="voltar">‹ Estante</a>
+    <span id="titulo-livro"></span>
+    <button data-abre="sumario" aria-expanded="false">Sumário</button>
+    <button data-abre="busca" aria-expanded="false">Buscar</button>
+    <button data-abre="notas" aria-expanded="false">Notas</button>
+    <button data-abre="aparencia" aria-expanded="false" aria-label="Aparência">Aa</button>
+  </header>
+  <div id="folha" aria-hidden="true"></div>
+  <div id="pagina"></div>
+  <p id="dica" role="status" hidden>Toque numa frase ou selecione um trecho</p>
+  <p id="carregando" role="status">Abrindo…</p>
+  <footer class="base">
+    <button id="anterior" aria-label="Página anterior">‹</button>
+    <span id="capitulo"></span>
+    <input id="barra" type="range" min="0" max="1" step="any" aria-label="Posição no livro">
+    <span id="percentual"></span>
+    <button id="modo-anotar" aria-pressed="false">Anotar</button>
+    <button id="proxima" aria-label="Próxima página">›</button>
+  </footer>
+  <aside id="painel">
+    <button id="fechar-painel" aria-label="Fechar painel">×</button>
+    <section data-aba="sumario"><h2>Sumário</h2><nav id="sumario"></nav></section>
+    <section data-aba="busca"><h2>Buscar no livro</h2>
+      <form id="form-busca"><input id="termo" type="search" aria-label="Buscar no livro"><button class="principal">Buscar</button></form>
+      <div id="resultados"></div></section>
+    <section data-aba="notas"><h2>Notas</h2><button id="exportar">Exportar em Markdown</button><ul id="lista-notas"></ul></section>
+    <section data-aba="aparencia"><h2>Aparência</h2>
+      <h3>Tema</h3><div class="grupo"><button data-pref="tema" value="claro">Claro</button><button data-pref="tema" value="sepia">Sépia</button><button data-pref="tema" value="escuro">Escuro</button></div>
+      <h3>Letra</h3><div class="grupo"><button data-pref="fonte" value="livro">Do livro</button><button data-pref="fonte" value="serifa">Serifada</button><button data-pref="fonte" value="simples">Simples</button></div>
+      <h3>Leitura</h3><div class="grupo"><button data-pref="modo" value="paginated">Páginas</button><button data-pref="modo" value="scrolled">Rolagem</button></div>
+      <h3>Parágrafos</h3><div class="grupo"><button data-pref="paragrafo" value="corrido">Livro impresso</button><button data-pref="paragrafo" value="livro">Do arquivo</button></div>
+      <label>Tamanho da letra<input type="range" data-pref="tamanho" min="80" max="200" step="5"></label>
+      <label>Espaço entre linhas<input type="range" data-pref="linha" min="1.2" max="2.2" step="0.1"></label>
+    </section>
+  </aside>
+  <div id="selecao" role="toolbar" aria-label="Trecho selecionado" hidden>
+    <button data-cor="amarelo" aria-label="Grifar de amarelo"></button><button data-cor="verde" aria-label="Grifar de verde"></button><button data-cor="azul" aria-label="Grifar de azul"></button><button data-cor="rosa" aria-label="Grifar de rosa"></button>
+    <button id="anotar">Anotar</button><button id="copiar">Copiar</button>
+  </div>
+  <dialog id="editor"><form id="form-nota" method="dialog">
+    <q></q>
+    <label for="texto-nota">Sua nota</label><textarea id="texto-nota" rows="5"></textarea>
+    <fieldset class="cores"><legend>Cor do grifo</legend>
+      <label class="amarelo"><input type="radio" name="cor" value="amarelo">Amarelo</label><label class="verde"><input type="radio" name="cor" value="verde">Verde</label><label class="azul"><input type="radio" name="cor" value="azul">Azul</label><label class="rosa"><input type="radio" name="cor" value="rosa">Rosa</label></fieldset>
+    <div class="acoes"><button value="apagar" id="apagar-nota" class="perigo">Apagar</button><button value="cancelar">Cancelar</button><button value="salvar" class="principal">Salvar</button></div>
+  </form></dialog>
+</main>
+<div id="aviso" role="status"></div>
+</body>
+</html>
