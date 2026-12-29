@@ -1,0 +1,21 @@
+:root { --recorte: 0px; --canto: 0px }
+#indicador {
+  position: fixed; z-index: 4; pointer-events: none; user-select: none;
+  top: calc(var(--canto) + 4px); right: 14px;
+  display: flex; align-items: center; gap: 10px;
+  color: var(--fraca); font: 600 12px/18px system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+#indicador .carga { display: flex; align-items: center; gap: 4px }
+#indicador .carregando svg { color: var(--verde) }
+[data-tela=biblioteca] #indicador {
+  background: color-mix(in srgb, var(--papel) 92%, transparent);
+  color: var(--tinta); padding: 1px 8px; border-radius: 12px;
+  box-shadow: 0 1px 3px #0002;
+}
+#leitor .topo { padding-top: max(var(--recorte), calc(var(--canto) + 24px)); padding-bottom: 1px }
+#login { padding-top: max(var(--recorte), calc(var(--canto) + 24px)) }
+@media (max-width: 365px) {
+  #leitor .topo { gap: 0; padding-inline: 3px }
+  #leitor .topo button, #leitor .voltar { padding-inline: 5px }
+}

@@ -1,0 +1,9 @@
+<resources>
+    <style name="Leitor" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#103C38</item>
+        <item name="android:colorAccent">#E9AE45</item>
+        <item name="android:statusBarColor">#103C38</item>
+        <item name="android:navigationBarColor">#103C38</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>
